@@ -1,0 +1,41 @@
+# Nome que aparece na aba Actions do GitHub e no selo do README
+name: CI
+
+# Quando o workflow roda
+on:
+  push:
+    branches: [ main ]          # a cada push na main
+  pull_request:
+    branches: [ main ]          # e em todo pull request para a main
+
+# O workflow só precisa ler o código (permissão mínima)
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # Máquina virtual Linux do GitHub. Já vem com Docker, necessário para o Testcontainers.
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código do repositório para a máquina virtual
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Instala o .NET na versão definida no global.json
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # 3. Baixa os pacotes NuGet de todos os projetos
+      - name: Restaurar dependências
+        run: dotnet restore
+
+      # 4. Compila em Release, sem restaurar de novo
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      # 5. Roda os testes unitários e de integração, sem compilar de novo
+      - name: Testes
+        run: dotnet test --configuration Release --no-build --verbosity normal
