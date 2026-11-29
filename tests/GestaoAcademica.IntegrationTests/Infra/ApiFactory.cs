@@ -14,9 +14,9 @@ namespace GestaoAcademica.IntegrationTests.Infra;
 // IAsyncLifetime: o xUnit chama InitializeAsync antes dos testes e DisposeAsync depois.
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    // Define o container. Usa a mesma imagem que você já baixou, então não faz download de novo.
-    private readonly MsSqlContainer _sql = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
+    // A imagem vai no construtor (a forma com .WithImage ficou obsoleta nas versões recentes do Testcontainers).
+    // Usa a mesma imagem que você já baixou, então não faz download de novo.
+    private readonly MsSqlContainer _sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
         .Build();
 
     // Connection string do container, apontando para um banco próprio dos testes.
