@@ -1,0 +1,12 @@
+# Saídas de compilação
+**/bin/
+**/obj/
+
+# Git e IDE
+.git/
+.vs/
+**/*.user
+
+# Segredos e testes não entram na imagem
+.env
+tests/
