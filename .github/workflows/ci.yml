@@ -20,11 +20,11 @@ jobs:
     steps:
       # 1. Baixa o código do repositório para a máquina virtual
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # 2. Instala o .NET na versão definida no global.json
       - name: Instalar .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
 
