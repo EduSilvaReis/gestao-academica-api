@@ -4,6 +4,9 @@ using GestaoAcademica.Api.ErrorHandling;
 using GestaoAcademica.Application;
 using GestaoAcademica.Application.Relatorios;
 using GestaoAcademica.Infrastructure;
+using GestaoAcademica.Infrastructure.Data;
+
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +36,15 @@ builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+// No Docker, a variável Database__ApplyMigrationsOnStartup=true faz a API criar/atualizar o banco ao subir.
+// Fora do Docker ela não existe, então nada acontece (nos testes, quem migra é a ApiFactory).
+if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 // Precisa vir primeiro, para capturar exceções de tudo o que vem depois
 app.UseExceptionHandler();
