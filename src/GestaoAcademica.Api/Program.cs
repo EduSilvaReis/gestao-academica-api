@@ -56,3 +56,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Torna a classe Program visível para o projeto de testes de integração
+public partial class Program { }
