@@ -1,9 +1,8 @@
-\# Gestão Acadêmica API
+# Gestão Acadêmica API
 
 
 
-\[!\[CI](https://github.com/EduSilvaReis/gestao-academica-api/actions/workflows/ci.yml/badge.svg)](https://github.com/EduSilvaReis/gestao-academica-api/actions/workflows/ci.yml)
-
+[![CI](https://github.com/EduSilvaReis/gestao-academica-api/actions/workflows/ci.yml/badge.svg)](https://github.com/EduSilvaReis/gestao-academica-api/actions/workflows/ci.yml)
 
 
 API REST de gestão acadêmica em ASP.NET Core, EF Core e SQL Server, com testes unitários e de integração, Docker e CI.
@@ -14,8 +13,7 @@ API REST de gestão acadêmica em ASP.NET Core, EF Core e SQL Server, com testes
 
 
 
-\## Como rodar
-
+## Como rodar
 
 
 Pré-requisito: Docker.
