@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GestaoAcademica.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/relatorios")]
 [Produces("application/json")]
 public sealed class RelatoriosController(IRelatorioService service) : ControllerBase
 {

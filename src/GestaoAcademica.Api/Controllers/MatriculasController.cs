@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GestaoAcademica.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/matriculas")]
 [Produces("application/json")]
 public sealed class MatriculasController(IMatriculaService service) : ControllerBase
 {

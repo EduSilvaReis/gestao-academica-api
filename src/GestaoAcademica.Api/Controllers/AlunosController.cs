@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace GestaoAcademica.Api.Controllers;
 
 // [ApiController]: ativa validação automática dos DTOs (400) e outras convenções de API.
-// [Route("api/[controller]")]: "[controller]" vira o nome da classe sem "Controller" → /api/alunos
+// [Route("api/alunos")]: rota explícita, em minúsculas. Renomear a classe não muda a URL pública.
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/alunos")]
 [Produces("application/json")]
 public sealed class AlunosController(IAlunoService service) : ControllerBase
 {
