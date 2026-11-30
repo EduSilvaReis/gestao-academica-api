@@ -1,18 +1,24 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-using GestaoAcademica.Domain.Entities;
 using GestaoAcademica.Domain.Enums;
 
 namespace GestaoAcademica.Application.Notas;
 
 // O que o cliente envia para lançar uma nota
 public sealed record LancarNotaRequest(
-    [Required] TipoAvaliacao Avaliacao,
-    [Range(0, 10)] decimal Valor,
-    [Range(0.01, 10)] decimal Peso);
+    [Required(ErrorMessage = "A avaliação é obrigatória.")]
+    TipoAvaliacao Avaliacao,
+
+    [Range(0, 10, ErrorMessage = "A nota deve estar entre {1} e {2}.")]
+    decimal Valor,
+
+    [Range(0.01, 10, ErrorMessage = "O peso deve estar entre {1} e {2}.")]
+    decimal Peso);
 
 // Para corrigir, só o valor muda. A avaliação vem na URL.
-public sealed record CorrigirNotaRequest([Range(0, 10)] decimal Valor);
+public sealed record CorrigirNotaRequest(
+    [Range(0, 10, ErrorMessage = "A nota deve estar entre {1} e {2}.")]
+    decimal Valor);
 
 // Uma nota na resposta
 public sealed record NotaResponse(
