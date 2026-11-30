@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GestaoAcademica.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/turmas")]
 [Produces("application/json")]
 public sealed class TurmasController(ITurmaService service) : ControllerBase
 {
